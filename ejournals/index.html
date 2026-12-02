@@ -1000,7 +1000,20 @@ function showHome(){
   setTab('home');
   var ic=document.getElementById('jicon');ic.textContent='—';ic.className='jabbr none';ic.style.background='';
   document.getElementById('jlbl').innerHTML='Choose a journal<small>'+J.length+' journals</small>';
+  history.replaceState(null,'',location.pathname+location.search);
 }
+
+/* ── URL ROUTING (deep-linkable journal view) ── */
+function routeFromHash(){
+  var h=(location.hash||'').replace(/^#/,'');
+  if(h==='all'){showAll();return}
+  if(h.indexOf('journal=')===0){
+    var slug=h.slice(8);
+    if(J.some(function(x){return x.slug===slug})){pick(slug);return}
+  }
+  showHome();
+}
+window.addEventListener('hashchange',routeFromHash);
 function setTab(t){
   ['home','all'].forEach(function(x){
     var el=document.getElementById('tab-'+x);if(el)el.classList.toggle('on',x===t);
@@ -1085,6 +1098,7 @@ function pick(slug){
   CSORT={col:'yr',dir:'desc'};
   updateSortHeaders();
   load(j);
+  history.replaceState(null,'','#journal='+slug);
 }
 
 /* ── LOAD JOURNAL ── */
@@ -1412,6 +1426,7 @@ async function showAll(){
   setTab('all');
   var ic=document.getElementById('jicon');ic.textContent='—';ic.className='jabbr none';ic.style.background='';
   document.getElementById('jlbl').innerHTML='Choose a journal<small>'+J.length+' journals</small>';
+  history.replaceState(null,'','#all');
 
   var leg=document.getElementById('jlegend');
   leg.innerHTML=J.filter(function(j){return!j.nd&&j.dp.length}).map(function(j){
@@ -1636,7 +1651,7 @@ document.getElementById('theme-btn').addEventListener('click',function(){
 /* ── INIT ── */
 initTheme();
 buildJournalTable();buildDD('');
-document.getElementById('hs').style.display='block';
+routeFromHash();
 loadStaticCache().then(function(){
   if(document.getElementById('hs').style.display!=='none')buildJournalTable(); /* refresh with per-journal works/citations now cached */
 });
