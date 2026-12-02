@@ -334,12 +334,20 @@ table.pub-table{width:100%;border-collapse:collapse;font-size:12.5px}
 .mucos-logo{height:34px;width:auto;background:#fff;padding:5px 9px;border-radius:0;border:1px solid var(--border)}
 .ft-warning{width:100%;margin-top:8px;padding:8px 12px;background:var(--amber-bg);border:1px solid var(--amber-bdr);border-radius:0;font-size:11px;color:var(--amber);display:flex;align-items:flex-start;gap:7px;line-height:1.55}
 .ft-warning svg{flex-shrink:0;margin-top:1px}
+/* Stale-data banner shown under the header when the monthly DataCite/OpenAlex
+   refresh has not run for a while (crawl-ejournals.js via ejournals-data.yml). */
+.stale-banner{display:none;background:var(--red-bg);border-bottom:1px solid var(--red-bdr);padding:10px 36px;font-size:12px;color:var(--red);line-height:1.5;position:relative;z-index:150}
+.stale-banner.show{display:block}
+.stale-banner .sb-in{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;gap:8px}
+.stale-banner svg{flex-shrink:0;margin-top:1px}
+.stale-banner strong{font-weight:700}
 .spn{display:inline-block;width:8px;height:8px;border:1.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 .skel{background:linear-gradient(90deg,var(--bg-chip) 25%,var(--bg-soft) 50%,var(--bg-chip) 75%);background-size:400px 100%;animation:shimmer 1.4s infinite;border-radius:0}
 
 @media(max-width:760px){
   .hdr,.ft{padding:0 14px}
+  .stale-banner{padding:8px 14px}
   .hdr::before{display:none}
   .wordmark{margin-left:0}
   .wrap{padding:0 14px 60px}
@@ -405,6 +413,13 @@ table.pub-table{width:100%;border-collapse:collapse;font-size:12.5px}
 </header>
 
 <div class="wrap">
+
+  <div class="stale-banner" id="stale-banner" role="status">
+    <div class="sb-in">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.2 14.2A2 2 0 0 0 3.86 21h16.28a2 2 0 0 0 1.73-2.94l-8.2-14.2a2 2 0 0 0-3.47 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Data is out of date.</strong> The publication and citation data was last refreshed on <strong id="stale-date">—</strong>. The automatic monthly update is currently not running, so the figures below may be missing recent publications and citations.</span>
+    </div>
+  </div>
 
   <!-- ══ HOME ══ -->
   <div id="hs">
@@ -751,6 +766,17 @@ function loadStaticCache(){
       if(r[1])STATIC_META=r[1];
       var ftu=document.getElementById('ftu');
       if(ftu)ftu.textContent=STATIC_META.generatedAt?STATIC_META.generatedAt.slice(0,10):'—';
+      // Show the stale-data banner when the monthly refresh has not run in a
+      // while (the crawl is scheduled monthly, so ~45 days without an update
+      // means the pipeline is not running). Auto-clears once data is fresh again.
+      var gen=STATIC_META.generatedAt||'';
+      var staleDateEl=document.getElementById('stale-date');
+      if(gen&&staleDateEl)staleDateEl.textContent=gen.slice(0,10);
+      var genDate=gen?new Date(gen):null;
+      if(genDate&&!isNaN(genDate.getTime())){
+        var ageDays=(Date.now()-genDate.getTime())/86400000;
+        if(ageDays>45){var sb=document.getElementById('stale-banner');if(sb)sb.classList.add('show')}
+      }
     });
   }
   return staticCacheReady;
