@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T14:08:16.863Z",
+  "generatedAt": "2026-12-02T02:18:17.344Z",
   "source": "OpenAlex + DataCite (computed by scripts/crawl-openalex-coverage.js)",
   "journals": [
     {
@@ -8,8 +8,8 @@
       "issn": "2941-783X",
       "status": "partial",
       "indexed": 18,
-      "registered": 44,
-      "doiIndexed": 16,
+      "registered": 46,
+      "doiIndexed": 18,
       "sourceId": "S7407078502",
       "sourceName": "Archive of Orofacial Data Science",
       "sourceIssnL": "2943-5706"
@@ -20,8 +20,8 @@
       "issn": "2700-0524",
       "status": "partial",
       "indexed": 156,
-      "registered": 365,
-      "doiIndexed": 151,
+      "registered": 370,
+      "doiIndexed": 156,
       "sourceId": "S7407066533",
       "sourceName": "The Byzantine Review",
       "sourceIssnL": "2699-4267"
@@ -31,9 +31,9 @@
       "name": "Free Neuropathology",
       "issn": "2699-4445",
       "status": "indexed",
-      "indexed": 195,
-      "registered": 203,
-      "doiIndexed": 199,
+      "indexed": 199,
+      "registered": 204,
+      "doiIndexed": 192,
       "sourceId": "S4393919117",
       "sourceName": "Free Neuropathology",
       "sourceIssnL": "2699-4445"
@@ -55,9 +55,9 @@
       "name": "Jahrbuch für Christliche Sozialwissenschaften",
       "issn": "0075-2592",
       "status": "indexed",
-      "indexed": 1075,
+      "indexed": 1076,
       "registered": 500,
-      "doiIndexed": 488,
+      "doiIndexed": 210,
       "sourceId": "S4306514795",
       "sourceName": "Jahrbuch für Christliche Sozialwissenschaften",
       "sourceIssnL": "0075-2584"
@@ -91,9 +91,9 @@
       "name": "Münster Working Paper Series in Social and Cultural Anthropology",
       "issn": "",
       "status": "novenue",
-      "indexed": 1,
-      "registered": 1,
-      "doiIndexed": 1,
+      "indexed": 2,
+      "registered": 2,
+      "doiIndexed": 2,
       "sourceId": null,
       "sourceName": null,
       "sourceIssnL": null
@@ -105,7 +105,7 @@
       "status": "indexed",
       "indexed": 929,
       "registered": 500,
-      "doiIndexed": 500,
+      "doiIndexed": 499,
       "sourceId": "S7407065988",
       "sourceName": "nachbarsprache niederländisch",
       "sourceIssnL": "0936-5761"
@@ -141,7 +141,7 @@
       "status": "indexed",
       "indexed": 704,
       "registered": 0,
-      "doiIndexed": null,
+      "doiIndexed": 0,
       "sourceId": "S4210215660",
       "sourceName": "POP Kultur und Kritik",
       "sourceIssnL": "2194-6981"
@@ -151,9 +151,9 @@
       "name": "Replication Research",
       "issn": "",
       "status": "partial",
-      "indexed": 2,
-      "registered": 4,
-      "doiIndexed": 3,
+      "indexed": 4,
+      "registered": 6,
+      "doiIndexed": 2,
       "sourceId": "S7407154776",
       "sourceName": "Replication Research",
       "sourceIssnL": "3052-5977"
@@ -188,8 +188,8 @@
       "issn": "2364-1282",
       "status": "partial",
       "indexed": 91,
-      "registered": 135,
-      "doiIndexed": 85,
+      "registered": 137,
+      "doiIndexed": 87,
       "sourceId": "S7407062131",
       "sourceName": "Soziologie und Nachhaltigkeit",
       "sourceIssnL": "2364-1282"
@@ -225,7 +225,7 @@
       "status": "partial",
       "indexed": 144,
       "registered": 500,
-      "doiIndexed": 145,
+      "doiIndexed": 166,
       "sourceId": "S4306532607",
       "sourceName": "Theologische Revue",
       "sourceIssnL": null
@@ -237,7 +237,7 @@
       "status": "indexed",
       "indexed": 479,
       "registered": 0,
-      "doiIndexed": null,
+      "doiIndexed": 0,
       "sourceId": "S4210202375",
       "sourceName": "Zfk - Zeitschrift für Kulturwissenschaften",
       "sourceIssnL": "2197-9103"
@@ -272,8 +272,8 @@
       "issn": "2195-0695",
       "status": "partial",
       "indexed": 203,
-      "registered": 349,
-      "doiIndexed": 163,
+      "registered": 353,
+      "doiIndexed": 72,
       "sourceId": "S4394708440",
       "sourceName": "ZTS Zeitschrift für Theoretische Soziologie",
       "sourceIssnL": "2195-0695"
